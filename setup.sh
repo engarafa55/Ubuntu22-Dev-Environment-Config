@@ -137,7 +137,8 @@ EOF'
 # 8. UI, GRUB & Themes
 # ------------------------------------------------------------------------------
 echo "🎨 Applying UI styles & GRUB configurations..."
-# macOS Buttons
+
+# macOS Buttons (Right-aligned)
 mkdir -p ~/.config/gtk-3.0
 cat <<EOF > ~/.config/gtk-3.0/gtk.css
 button.titlebutton { border-radius: 50%; min-height: 14px; min-width: 14px; padding: 0; margin: 0 4px; border: none; color: transparent; }
@@ -150,8 +151,23 @@ button.titlebutton.maximize:hover { background-color: #167A1D; color: rgba(0, 0,
 headerbar button:not(.titlebutton) { background: transparent; border: none; box-shadow: none; }
 headerbar button:not(.titlebutton):hover { background: rgba(255, 255, 255, 0.1); border-radius: 6px; }
 EOF
-gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
-gsettings set org.gnome.shell.extensions.dash-to-dock click-action 'focus-minimize-or-appspread'
+
+# Window controls on the right, Dash to Dock minimize click
+gsettings set org.gnome.desktop.wm.preferences button-layout ':minimize,maximize,close'
+gsettings set org.gnome.shell.extensions.dash-to-dock click-action 'minimize'
+
+# Keyboard shortcuts & Templates
+touch ~/Templates/new
+gsettings set org.gnome.desktop.wm.keybindings switch-input-source "['<Shift>Alt_L']"
+gsettings set org.gnome.desktop.wm.keybindings switch-input-source-backward "['<Alt>Shift_L']"
+
+# Installing Orchis Theme
+echo "🖌️ Downloading and Installing Orchis Theme..."
+git clone https://github.com/vinceliuice/Orchis-theme.git
+cd Orchis-theme
+./install.sh -t all
+cd ..
+rm -rf Orchis-theme # التنضيف بعد التسطيب
 
 # GRUB Customization
 sudo sed -i 's/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/GRUB_CMDLINE_LINUX_DEFAULT=""/g' /etc/default/grub
